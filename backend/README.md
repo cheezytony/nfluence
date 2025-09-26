@@ -1,53 +1,148 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Nfluence Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Backend API for the Nfluence Influencer Content Management Platform built with NestJS, TypeScript, PostgreSQL, and Redis.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Features
 
-## Description
+- **Authentication & Authorization**: JWT-based authentication with role-based access control
+- **Database**: PostgreSQL with TypeORM for data persistence
+- **Caching & Queues**: Redis for caching and background job processing
+- **API Documentation**: OpenAPI/Swagger documentation
+- **Validation**: Class-validator for request validation
+- **Serialization**: Class-transformer for response serialization
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Prerequisites
 
-## Project setup
+- Node.js 18+
+- PostgreSQL 15+
+- Redis 7+
+- npm or yarn
+
+## Setup
+
+### 1. Environment Configuration
+
+Copy the example environment file and configure your settings:
 
 ```bash
-$ npm install
+cp .env.example .env
 ```
 
-## Compile and run the project
+Edit `.env` with your database and service configurations.
+
+### 2. Database Setup
+
+Start PostgreSQL and Redis using Docker:
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+# From project root
+npm run db:up
 ```
 
-## Run tests
+Or manually:
 
 ```bash
-# unit tests
+docker-compose up -d postgres redis
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Database Migration
+
+Run database migrations:
+
+```bash
+npm run db:run
+```
+
+## Development
+
+### Start the Application
+
+```bash
+# Development mode with hot reload
+npm run start:dev
+
+# Production build
+npm run build
+npm run start:prod
+```
+
+The API will be available at `http://localhost:3000`
+
+### API Documentation
+
+Swagger documentation is available at `http://localhost:3000/api`
+
+## Database Commands
+
+```bash
+# Create a new migration
+npm run db:create src/migrations/MigrationName
+
+# Generate migration from entity changes
+npm run db:generate src/migrations/MigrationName
+
+# Run migrations
+npm run db:run
+
+# Revert last migration
+npm run db:revert
+
+# Drop schema
+npm run db:drop
+
+# Sync schema (development only)
+npm run db:sync
+```
+
+## Testing
+
+```bash
+# Unit tests
+npm run test
+
+# E2E tests
+npm run test:e2e
+
+# Test coverage
+npm run test:cov
+```
+
+## Project Structure
+
+```
+src/
+├── main.ts                 # Application entry point
+├── data-source.ts          # TypeORM data source configuration
+├── modules/                # Feature modules
+│   └── app/               # Main application module
+├── migrations/            # Database migrations
+└── common/                # Shared utilities
+```
+
+## Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `DB_HOST` | PostgreSQL host | localhost |
+| `DB_PORT` | PostgreSQL port | 5432 |
+| `DB_USERNAME` | PostgreSQL username | postgres |
+| `DB_PASSWORD` | PostgreSQL password | password |
+| `DB_DATABASE` | PostgreSQL database name | nfluence |
+| `REDIS_HOST` | Redis host | localhost |
+| `REDIS_PORT` | Redis port | 6379 |
+| `REDIS_PASSWORD` | Redis password | (empty) |
+| `JWT_SECRET` | JWT signing secret | (required) |
+| `PORT` | Application port | 3000 |
+
+## License
+
+UNLICENSED
 $ npm run test
 
 # e2e tests

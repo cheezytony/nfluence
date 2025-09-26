@@ -12,7 +12,10 @@
     "lint:fix": "npm run lint --workspaces",
     "format": "npm run format --workspaces",
     "build": "npm run build --workspaces",
-    "test": "npm run test --workspaces"
+    "test": "npm run test --workspaces",
+    "db:up": "docker-compose up -d postgres redis",
+    "db:down": "docker-compose down",
+    "db:logs": "docker-compose logs -f"
   },
   "devDependencies": {
     "eslint": "^9.18.0",

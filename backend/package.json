@@ -17,7 +17,14 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "typeorm": "typeorm-ts-node-esm -d src/data-source.ts",
+    "db:create": "npm run typeorm -- migration:create",
+    "db:generate": "npm run typeorm -- migration:generate",
+    "db:run": "npm run typeorm -- migration:run",
+    "db:revert": "npm run typeorm -- migration:revert",
+    "db:drop": "npm run typeorm -- schema:drop",
+    "db:sync": "npm run typeorm -- schema:sync"
   },
   "dependencies": {
     "@nestjs/bull": "^11.0.3",
