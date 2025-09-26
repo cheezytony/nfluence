@@ -76,7 +76,7 @@
 
 ## Phase 3.3: Backend Core Services
 - [x] T026 Create authentication module with JWT strategy in backend/src/modules/auth/
-- [ ] T027 Create user management service with role-based access control
+- [x] T027 Create user management service with role-based access control
 - [ ] T028 Create content management service with CRUD operations
 - [ ] T029 Create campaign management service with invitation workflow
 - [ ] T030 Create AI generation service with OpenAI integration and queue processing
