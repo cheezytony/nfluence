@@ -47,7 +47,19 @@
 ## Constitution Check
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+**I. Full-Stack TypeScript First**: ✓ PASS / ❌ FAIL - All code uses TypeScript with strict typing
+**II. API-First Architecture**: ✓ PASS / ❌ FAIL - Feature starts with OpenAPI contract definition, APIs optimized
+**III. Test-Driven Development**: ✓ PASS / ❌ FAIL - Tests written before implementation (Red-Green-Refactor)
+**IV. Component-Based Frontend with Reusability**: ✓ PASS / ❌ FAIL - Vue components optimized for reusability, code splitting planned
+**V. Observability & Performance Optimization**: ✓ PASS / ❌ FAIL - Structured logging, performance monitoring, lazy loading planned
+**VI. Code Quality & Engineering Principles**: ✓ PASS / ❌ FAIL - SOLID, DRY, KISS principles followed, ESLint configured
+**VII. Web Standards & Accessibility**: ✓ PASS / ❌ FAIL - SEO and WCAG 2.1 AA compliance planned
+**VIII. Minimal Dependencies**: ✓ PASS / ❌ FAIL - No utility libraries (lodash, moment), dependencies audited quarterly
+
+**Technology Stack Compliance**: ✓ PASS / ❌ FAIL - Uses NestJS + Vue.js + TypeScript + PostgreSQL
+**Testing Coverage**: ✓ PASS / ❌ FAIL - Unit, integration, and E2E tests planned (>80% coverage target)
+**Performance Standards**: ✓ PASS / ❌ FAIL - Code splitting, lazy loading, and optimization strategies included
+**Accessibility Compliance**: ✓ PASS / ❌ FAIL - WCAG 2.1 AA standards and SEO best practices planned
 
 ## Project Structure
 
@@ -82,20 +94,40 @@ tests/
 ├── integration/
 └── unit/
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+# Full-stack TypeScript application (NestJS + Vue.js)
 backend/
 ├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
+│   ├── auth/                # Authentication module
+│   ├── users/              # User management module
+│   ├── common/             # Shared decorators, filters, guards
+│   ├── config/             # Configuration files
+│   └── main.ts             # Application entry point
+├── test/
+│   ├── e2e/               # End-to-end tests
+│   └── unit/              # Unit tests per module
+├── migrations/            # Database migrations
+└── package.json
 
 frontend/
 ├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
+│   ├── components/        # Reusable Vue components
+│   ├── views/            # Page-level components
+│   ├── composables/      # Vue 3 composition functions
+│   ├── services/         # API clients and business logic
+│   ├── types/            # TypeScript type definitions
+│   └── main.ts          # Application entry point
+├── cypress/
+│   └── e2e/             # End-to-end tests
+├── tests/
+│   └── unit/            # Component unit tests
+└── package.json
+
+shared/
+├── types/               # Shared TypeScript interfaces
+│   ├── api/            # API request/response types
+│   ├── entities/       # Database entity types
+│   └── common/         # Common utility types
+└── package.json
 
 # [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
 api/

@@ -1,0 +1,934 @@
+openapi: 3.0.3
+info:
+  title: Nfluence API
+  description: Influencer Content Management Platform API
+  version: 1.0.0
+  contact:
+    name: Nfluence Team
+
+servers:
+  - url: http://localhost:3000/api
+    description: Development server
+  - url: https://api.nfluence.com/api
+    description: Production server
+
+security:
+  - bearerAuth: []
+
+paths:
+  /auth/login:
+    post:
+      summary: User login
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken:
+                    type: string
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          description: Invalid credentials
+
+  /auth/register:
+    post:
+      summary: User registration
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - username
+                - password
+                - role
+              properties:
+                email:
+                  type: string
+                  format: email
+                username:
+                  type: string
+                  minLength: 3
+                  maxLength: 30
+                password:
+                  type: string
+                  minLength: 8
+                role:
+                  type: string
+                  enum: [nfluencer, sme]
+      responses:
+        '201':
+          description: Registration successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Validation error
+
+  /content:
+    post:
+      summary: Create new content
+      tags: [Content]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - title
+                - platforms
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                platforms:
+                  type: array
+                  items:
+                    type: string
+                    enum: [youtube, instagram, tiktok, facebook, twitter]
+                tags:
+                  type: array
+                  items:
+                    type: string
+                campaignId:
+                  type: string
+      responses:
+        '201':
+          description: Content created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+        '400':
+          description: Validation error
+        '403':
+          description: Insufficient permissions
+
+    get:
+      summary: Get user's content
+      tags: [Content]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [draft, scheduled, published, failed]
+        - name: campaignId
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Content list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Content'
+                  total:
+                    type: integer
+                  page:
+                    type: integer
+                  limit:
+                    type: integer
+
+  /content/{id}:
+    get:
+      summary: Get content by ID
+      tags: [Content]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Content details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+        '404':
+          description: Content not found
+
+    put:
+      summary: Update content
+      tags: [Content]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                platforms:
+                  type: array
+                  items:
+                    type: string
+                    enum: [youtube, instagram, tiktok, facebook, twitter]
+                tags:
+                  type: array
+                  items:
+                    type: string
+                scheduledAt:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: Content updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Content not found
+
+    delete:
+      summary: Delete content
+      tags: [Content]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Content deleted
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Content not found
+
+  /content/{id}/publish:
+    post:
+      summary: Publish content to platforms
+      tags: [Content]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                platforms:
+                  type: array
+                  items:
+                    type: string
+                    enum: [youtube, instagram, tiktok, facebook, twitter]
+                scheduledAt:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: Publication initiated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  publications:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ContentPublication'
+        '400':
+          description: Validation error
+        '403':
+          description: Insufficient permissions
+
+  /campaigns:
+    post:
+      summary: Create new campaign
+      tags: [Campaigns]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - title
+                - description
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                budget:
+                  type: number
+                  minimum: 0
+      responses:
+        '201':
+          description: Campaign created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+        '403':
+          description: Only SMEs can create campaigns
+
+    get:
+      summary: Get user's campaigns
+      tags: [Campaigns]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Campaign list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Campaign'
+
+  /campaigns/{id}/invite:
+    post:
+      summary: Invite Nfluencer to campaign
+      tags: [Campaigns]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - userId
+              properties:
+                userId:
+                  type: string
+      responses:
+        '200':
+          description: Invitation sent
+        '403':
+          description: Only campaign owner can invite
+        '404':
+          description: Campaign or user not found
+
+  /ai/generate:
+    post:
+      summary: Generate AI content
+      tags: [AI]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - type
+                - prompt
+              properties:
+                type:
+                  type: string
+                  enum: [text, image, video]
+                prompt:
+                  type: string
+                context:
+                  type: object
+                  description: Additional context from existing content
+      responses:
+        '200':
+          description: Content generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    type: string
+                  content:
+                    type: string
+                  usage:
+                    type: object
+                    properties:
+                      tokens:
+                        type: integer
+                      cost:
+                        type: number
+        '429':
+          description: Daily limit exceeded
+        '403':
+          description: Insufficient subscription tier
+
+  /brands:
+    post:
+      summary: Create new brand
+      tags: [Brands]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                logoUrl:
+                  type: string
+                colorPalette:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '201':
+          description: Brand created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Brand'
+
+    get:
+      summary: Get user's brands
+      tags: [Brands]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Brand list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Brand'
+
+  /plans:
+    get:
+      summary: Get available plans
+      tags: [Subscriptions]
+      parameters:
+        - name: userType
+          in: query
+          schema:
+            type: string
+            enum: [nfluencer, sme, both]
+      responses:
+        '200':
+          description: Available plans
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Plan'
+
+  /user/plan:
+    get:
+      summary: Get current user's plan
+      tags: [Subscriptions]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Current user plan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPlan'
+
+    post:
+      summary: Subscribe to a plan
+      tags: [Subscriptions]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - planId
+              properties:
+                planId:
+                  type: string
+                paymentMethodId:
+                  type: string
+      responses:
+        '201':
+          description: Subscription created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPlan'
+        '400':
+          description: Invalid plan or payment method
+
+    put:
+      summary: Update subscription
+      tags: [Subscriptions]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                autoRenew:
+                  type: boolean
+                paymentMethodId:
+                  type: string
+      responses:
+        '200':
+          description: Subscription updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPlan'
+
+    delete:
+      summary: Cancel subscription
+      tags: [Subscriptions]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Subscription cancelled
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  effectiveDate:
+                    type: string
+                    format: date-time
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+          format: email
+        username:
+          type: string
+        role:
+          type: string
+          enum: [nfluencer, sme]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Content:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        platforms:
+          type: array
+          items:
+            type: string
+            enum: [youtube, instagram, tiktok, facebook, twitter]
+        mediaAssets:
+          type: array
+          items:
+            $ref: '#/components/schemas/MediaAsset'
+        tags:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum: [draft, scheduled, published, failed]
+        scheduledAt:
+          type: string
+          format: date-time
+        publishedAt:
+          type: string
+          format: date-time
+        createdBy:
+          $ref: '#/components/schemas/User'
+        campaign:
+          $ref: '#/components/schemas/Campaign'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    MediaAsset:
+      type: object
+      properties:
+        id:
+          type: string
+        filename:
+          type: string
+        originalName:
+          type: string
+        mimeType:
+          type: string
+        size:
+          type: integer
+        url:
+          type: string
+        thumbnailUrl:
+          type: string
+        aiGenerated:
+          type: boolean
+        aiPrompt:
+          type: string
+        createdBy:
+          $ref: '#/components/schemas/User'
+        createdAt:
+          type: string
+          format: date-time
+
+    Campaign:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        budget:
+          type: number
+        status:
+          type: string
+          enum: [draft, active, completed, cancelled]
+        createdBy:
+          $ref: '#/components/schemas/User'
+        brandAssets:
+          type: array
+          items:
+            $ref: '#/components/schemas/BrandAsset'
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/CampaignMember'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    CampaignMember:
+      type: object
+      properties:
+        id:
+          type: string
+        campaign:
+          $ref: '#/components/schemas/Campaign'
+        user:
+          $ref: '#/components/schemas/User'
+        status:
+          type: string
+          enum: [invited, accepted, declined]
+        joinedAt:
+          type: string
+          format: date-time
+
+    Brand:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        logoUrl:
+          type: string
+        colorPalette:
+          type: array
+          items:
+            type: string
+        createdBy:
+          $ref: '#/components/schemas/User'
+        assets:
+          type: array
+          items:
+            $ref: '#/components/schemas/BrandAsset'
+        createdAt:
+          type: string
+          format: date-time
+
+    BrandAsset:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [logo, template, font, color, image]
+        url:
+          type: string
+        brand:
+          $ref: '#/components/schemas/Brand'
+        createdAt:
+          type: string
+          format: date-time
+
+    ContentPublication:
+      type: object
+      properties:
+        id:
+          type: string
+        content:
+          $ref: '#/components/schemas/Content'
+        platform:
+          type: string
+          enum: [youtube, instagram, tiktok, facebook, twitter]
+        externalId:
+          type: string
+        status:
+          type: string
+          enum: [pending, published, failed]
+        errorMessage:
+          type: string
+        publishedAt:
+          type: string
+          format: date-time
+
+    Plan:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        targetUserType:
+          type: string
+          enum: [nfluencer, sme, both]
+        tier:
+          type: string
+          enum: [free, premium, enterprise]
+        price:
+          type: integer
+          description: Price in cents
+        aiGenerationLimit:
+          type: integer
+        features:
+          type: array
+          items:
+            type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    UserPlan:
+      type: object
+      properties:
+        id:
+          type: string
+        user:
+          $ref: '#/components/schemas/User'
+        plan:
+          $ref: '#/components/schemas/Plan'
+        status:
+          type: string
+          enum: [active, expired, cancelled, trial]
+        startedAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
+        aiGenerationsUsed:
+          type: integer
+        aiGenerationsLimit:
+          type: integer
+        assetUsage:
+          type: object
+          properties:
+            images:
+              type: integer
+            videos:
+              type: integer
+        assetLimits:
+          type: object
+          properties:
+            images:
+              type: integer
+            videos:
+              type: integer
+        lastResetAt:
+          type: string
+          format: date-time
+        autoRenew:
+          type: boolean
+        paymentMethodId:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Platform:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          enum: [youtube, instagram, tiktok, facebook, twitter]
+        requiredFields:
+          type: array
+          items:
+            type: string
+        optionalFields:
+          type: array
+          items:
+            type: string
+        mediaRequirements:
+          type: object
+          # MediaRequirement schema would be defined here
+
+    SocialMediaAccount:
+      type: object
+      properties:
+        id:
+          type: string
+        user:
+          $ref: '#/components/schemas/User'
+        platform:
+          $ref: '#/components/schemas/Platform'
+        accountId:
+          type: string
+        accountName:
+          type: string
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        tokenExpiresAt:
+          type: string
+          format: date-time
+        isActive:
+          type: boolean
+        lastVerifiedAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

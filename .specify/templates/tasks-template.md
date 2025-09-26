@@ -37,37 +37,60 @@
 - Include exact file paths in descriptions
 
 ## Path Conventions
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Full-stack TypeScript**: `backend/src/`, `frontend/src/`, `shared/types/`
+- **Backend (NestJS)**: Controllers, services, entities, DTOs in module-based structure
+- **Frontend (Vue.js)**: Components, composables, services, views with TypeScript
+- **Testing**: Backend uses Jest, frontend uses Jest + Cypress for E2E
+- **Shared Types**: Common TypeScript interfaces in `shared/` package
 
 ## Phase 3.1: Setup
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create monorepo structure with backend/, frontend/, shared/ directories
+- [ ] T002 Initialize NestJS backend with TypeScript, TypeORM, and OpenAPI
+- [ ] T003 [P] Initialize Vue.js frontend with TypeScript and Composition API
+- [ ] T004 [P] Configure shared types package with TypeScript interfaces
+- [ ] T005 [P] Configure project-specific ESLint rules for frontend and backend
+- [ ] T006 [P] Configure Prettier, TypeScript strict mode, and code quality tools
+- [ ] T007 [P] Setup performance optimization tools (webpack bundle analyzer, Lighthouse CI)
 
 ## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
 **CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
-- [ ] T004 [P] Contract test POST /api/users in tests/contract/test_users_post.py
-- [ ] T005 [P] Contract test GET /api/users/{id} in tests/contract/test_users_get.py
-- [ ] T006 [P] Integration test user registration in tests/integration/test_registration.py
-- [ ] T007 [P] Integration test auth flow in tests/integration/test_auth.py
+- [ ] T008 [P] Contract test POST /api/users in backend/test/users/users.controller.spec.ts
+- [ ] T009 [P] Contract test GET /api/users/{id} in backend/test/users/users.controller.spec.ts
+- [ ] T010 [P] Integration test user registration in backend/test/e2e/auth.e2e-spec.ts
+- [ ] T011 [P] Component test UserForm in frontend/src/components/__tests__/UserForm.spec.ts
+- [ ] T012 [P] E2E test user flow in frontend/cypress/e2e/user-management.cy.ts
+- [ ] T013 [P] Accessibility test UserForm component (screen reader, keyboard navigation)
+- [ ] T014 [P] Performance test API endpoints (query optimization validation)
 
 ## Phase 3.3: Core Implementation (ONLY after tests are failing)
-- [ ] T008 [P] User model in src/models/user.py
-- [ ] T009 [P] UserService CRUD in src/services/user_service.py
-- [ ] T010 [P] CLI --create-user in src/cli/user_commands.py
-- [ ] T011 POST /api/users endpoint
-- [ ] T012 GET /api/users/{id} endpoint
-- [ ] T013 Input validation
-- [ ] T014 Error handling and logging
+- [ ] T015 [P] User entity in backend/src/users/entities/user.entity.ts (following SOLID principles)
+- [ ] T016 [P] UserService CRUD in backend/src/users/users.service.ts (optimized queries, DRY principle)
+- [ ] T017 [P] UserController in backend/src/users/users.controller.ts (RESTful, KISS principle)
+- [ ] T018 [P] User DTOs in backend/src/users/dto/create-user.dto.ts (type-safe validation)
+- [ ] T019 [P] Reusable UserForm component in frontend/src/components/UserForm.vue (accessibility compliant)
+- [ ] T020 [P] User API client in frontend/src/services/userApi.ts (optimized with caching)
+- [ ] T021 Input validation with class-validator (DRY, reusable validators)
+- [ ] T022 Error handling and structured logging (correlation IDs, performance metrics)
+- [ ] T023 [P] SEO meta tags and structured data for user-related pages
+- [ ] T024 [P] Lazy loading setup for user management routes
 
 ## Phase 3.4: Integration
-- [ ] T015 Connect UserService to DB
-- [ ] T016 Auth middleware
-- [ ] T017 Request/response logging
-- [ ] T018 CORS and security headers
+- [ ] T025 TypeORM database connection and optimized migrations
+- [ ] T026 JWT authentication guard with performance monitoring
+- [ ] T027 API request/response interceptors (logging, caching, optimization)
+- [ ] T028 CORS and security headers (helmet) with accessibility considerations
+- [ ] T029 OpenAPI documentation generation with performance metrics
+- [ ] T030 Code splitting configuration for optimal bundle sizes
+- [ ] T031 Database query optimization and indexing
+
+## Phase 3.5: Quality & Performance
+- [ ] T032 [P] ESLint rule validation and automatic fixes
+- [ ] T033 [P] Accessibility audit using axe-core and manual testing
+- [ ] T034 [P] Performance audit using Lighthouse (score >90)
+- [ ] T035 [P] SEO validation and structured data testing
+- [ ] T036 [P] Code reusability audit (DRY principle validation)
+- [ ] T037 Memory leak testing and cleanup validation
+- [ ] T038 Bundle size optimization and lazy loading verification
 
 ## Phase 3.5: Polish
 - [ ] T019 [P] Unit tests for validation in tests/unit/test_validation.py
@@ -77,18 +100,20 @@
 - [ ] T023 Run manual-testing.md
 
 ## Dependencies
-- Tests (T004-T007) before implementation (T008-T014)
-- T008 blocks T009, T015
-- T016 blocks T018
-- Implementation before polish (T019-T023)
+- Tests (T008-T014) before implementation (T015-T024)
+- T015 blocks T016, T025
+- T026 blocks T028
+- Implementation before integration (T025-T031)
+- Integration before quality checks (T032-T038)
 
 ## Parallel Example
 ```
-# Launch T004-T007 together:
-Task: "Contract test POST /api/users in tests/contract/test_users_post.py"
-Task: "Contract test GET /api/users/{id} in tests/contract/test_users_get.py"
-Task: "Integration test registration in tests/integration/test_registration.py"
-Task: "Integration test auth in tests/integration/test_auth.py"
+# Launch T008-T012 together:
+Task: "Contract test POST /api/users in backend/test/users/users.controller.spec.ts"
+Task: "Contract test GET /api/users/{id} in backend/test/users/users.controller.spec.ts"
+Task: "Integration test registration in backend/test/e2e/auth.e2e-spec.ts"  
+Task: "Component test UserForm in frontend/src/components/__tests__/UserForm.spec.ts"
+Task: "E2E test user flow in frontend/cypress/e2e/user-management.cy.ts"
 ```
 
 ## Notes
