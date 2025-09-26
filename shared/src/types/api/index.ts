@@ -1,5 +1,11 @@
-import { UserRole, SubscriptionTier, PlatformName, ContentStatus, CampaignStatus, PaginatedResponse, ApiResponse } from '../common';
-import { User, Plan, Content, Campaign, Brand, SocialMediaAccount } from '../entities';
+import {
+  UserRole,
+  PlatformName,
+  ContentStatus,
+  CampaignStatus,
+  PaginatedResponse,
+} from '../common';
+import { User, Content, Campaign, Brand } from '../entities';
 
 // Authentication API types
 export interface LoginRequest {
@@ -29,7 +35,7 @@ export interface UpdateUserRequest {
   avatar?: string;
 }
 
-export interface UsersResponse extends PaginatedResponse<User> {}
+export interface UsersResponse extends PaginatedResponse<User> {} // eslint-disable-line @typescript-eslint/no-empty-object-type
 
 // Content API types
 export interface CreateContentRequest {
@@ -59,7 +65,7 @@ export interface ContentFilters {
   dateTo?: string;
 }
 
-export interface ContentsResponse extends PaginatedResponse<Content> {}
+export interface ContentsResponse extends PaginatedResponse<Content> {} // eslint-disable-line @typescript-eslint/no-empty-object-type
 
 // Campaign API types
 export interface CreateCampaignRequest {
@@ -86,7 +92,7 @@ export interface InviteNfluencerRequest {
   message?: string;
 }
 
-export interface CampaignsResponse extends PaginatedResponse<Campaign> {}
+export interface CampaignsResponse extends PaginatedResponse<Campaign> {} // eslint-disable-line @typescript-eslint/no-empty-object-type
 
 // Brand API types
 export interface CreateBrandRequest {
@@ -105,7 +111,7 @@ export interface UpdateBrandRequest {
   isPublic?: boolean;
 }
 
-export interface BrandsResponse extends PaginatedResponse<Brand> {}
+export interface BrandsResponse extends PaginatedResponse<Brand> {} // eslint-disable-line @typescript-eslint/no-empty-object-type
 
 // AI Generation API types
 export interface GenerateTextRequest {
@@ -194,7 +200,7 @@ export interface Notification {
   actionUrl?: string;
 }
 
-export interface NotificationsResponse extends PaginatedResponse<Notification> {}
+export interface NotificationsResponse extends PaginatedResponse<Notification> {} // eslint-disable-line @typescript-eslint/no-empty-object-type
 
 // Search and discovery API types
 export interface SearchNfluencersRequest {
@@ -224,4 +230,4 @@ export interface PlatformStats {
   connected: boolean;
 }
 
-export interface SearchNfluencersResponse extends PaginatedResponse<NfluencerProfile> {}
+export interface SearchNfluencersResponse extends PaginatedResponse<NfluencerProfile> {} // eslint-disable-line @typescript-eslint/no-empty-object-type

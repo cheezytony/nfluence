@@ -50,7 +50,7 @@
 - [x] T002 Initialize NestJS backend with TypeScript, TypeORM, and OpenAPI in backend/ directory
 - [x] T003 [P] Initialize Vue.js frontend with TypeScript and Composition API in frontend/ directory
 - [x] T004 [P] Configure shared types package with TypeScript interfaces in shared/ directory
-- [ ] T005 Configure ESLint and Prettier for consistent code formatting across all packages
+- [x] T005 Configure ESLint and Prettier for consistent code formatting across all packages
 - [ ] T006 Set up PostgreSQL database with TypeORM configuration and Redis for caching/queues
 - [ ] T007 Configure environment variables and configuration management for all services
 - [ ] T008 Set up Jest testing framework for backend and Vitest for frontend

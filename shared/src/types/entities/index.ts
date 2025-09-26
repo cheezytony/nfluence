@@ -1,4 +1,16 @@
-import { BaseEntity, UserRole, UserStatus, SubscriptionTier, PlatformName, ContentStatus, CampaignStatus, CampaignMemberStatus, ContentPublicationStatus, UserPlanStatus, BrandAssetType } from '../common';
+import {
+  BaseEntity,
+  UserRole,
+  UserStatus,
+  SubscriptionTier,
+  PlatformName,
+  ContentStatus,
+  CampaignStatus,
+  CampaignMemberStatus,
+  ContentPublicationStatus,
+  UserPlanStatus,
+  BrandAssetType,
+} from '../common';
 
 // User entities
 export interface User extends BaseEntity {

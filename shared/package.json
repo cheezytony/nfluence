@@ -8,12 +8,26 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "lint": "eslint \"src/**/*.ts\" --fix",
+    "format": "prettier --write \"src/**/*.ts\""
   },
-  "keywords": ["typescript", "types", "interfaces", "shared"],
+  "keywords": [
+    "typescript",
+    "types",
+    "interfaces",
+    "shared"
+  ],
   "author": "Nfluence Team",
   "license": "MIT",
   "devDependencies": {
-    "typescript": "^5.8.0"
+    "@typescript-eslint/eslint-plugin": "^8.20.0",
+    "@typescript-eslint/parser": "^8.20.0",
+    "eslint": "^9.18.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-prettier": "^5.2.2",
+    "prettier": "^3.4.2",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.44.1"
   }
 }
