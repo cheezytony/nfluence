@@ -54,7 +54,7 @@
 - [x] T006 Set up PostgreSQL database with TypeORM configuration and Redis for caching/queues
 - [x] T007 Configure environment variables and configuration management for all services
 - [x] T008 Set up Jest testing framework for backend and Vitest for frontend
-- [ ] T009 Configure npm workspaces for monorepo package management
+- [x] T009 Configure npm workspaces for monorepo package management
 - [ ] T010 Set up CI/CD pipeline with automated testing and deployment scripts
 
 ## Phase 3.2: Database & Models
