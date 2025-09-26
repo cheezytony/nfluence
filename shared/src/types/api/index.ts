@@ -1,4 +1,4 @@
-import { UserType, SubscriptionTier, PlatformType, ContentStatus, CampaignStatus, ApprovalStatus, PaginatedResponse, ApiResponse } from '../common';
+import { UserRole, SubscriptionTier, PlatformName, ContentStatus, CampaignStatus, PaginatedResponse, ApiResponse } from '../common';
 import { User, Plan, Content, Campaign, Brand, SocialMediaAccount } from '../entities';
 
 // Authentication API types
@@ -9,16 +9,15 @@ export interface LoginRequest {
 
 export interface RegisterRequest {
   email: string;
+  username: string;
   password: string;
-  firstName: string;
-  lastName: string;
-  userType: UserType;
+  role: UserRole;
 }
 
 export interface AuthResponse {
   user: User;
   accessToken: string;
-  refreshToken: string;
+  refreshToken?: string;
 }
 
 // User API types
@@ -36,7 +35,7 @@ export interface UsersResponse extends PaginatedResponse<User> {}
 export interface CreateContentRequest {
   title: string;
   description?: string;
-  platforms: PlatformType[];
+  platforms: PlatformName[];
   tags?: string[];
   scheduledAt?: string;
   campaignId?: string;
@@ -45,7 +44,7 @@ export interface CreateContentRequest {
 export interface UpdateContentRequest {
   title?: string;
   description?: string;
-  platforms?: PlatformType[];
+  platforms?: PlatformName[];
   tags?: string[];
   scheduledAt?: string;
   campaignId?: string;
@@ -53,7 +52,7 @@ export interface UpdateContentRequest {
 
 export interface ContentFilters {
   status?: ContentStatus;
-  platforms?: PlatformType[];
+  platforms?: PlatformName[];
   campaignId?: string;
   tags?: string[];
   dateFrom?: string;
@@ -112,7 +111,7 @@ export interface BrandsResponse extends PaginatedResponse<Brand> {}
 export interface GenerateTextRequest {
   prompt: string;
   contentId?: string;
-  platform?: PlatformType;
+  platform?: PlatformName;
   maxLength?: number;
 }
 
@@ -139,18 +138,18 @@ export interface AIGenerationResponse {
 
 // Social Media API types
 export interface ConnectPlatformRequest {
-  platform: PlatformType;
+  platform: PlatformName;
   authorizationCode: string;
 }
 
 export interface PublishContentRequest {
   contentId: string;
-  platforms?: PlatformType[];
+  platforms?: PlatformName[];
   scheduledAt?: string;
 }
 
 export interface PublicationStatus {
-  platform: PlatformType;
+  platform: PlatformName;
   status: 'pending' | 'published' | 'failed';
   postId?: string;
   error?: string;
@@ -200,7 +199,7 @@ export interface NotificationsResponse extends PaginatedResponse<Notification> {
 // Search and discovery API types
 export interface SearchNfluencersRequest {
   query?: string;
-  platforms?: PlatformType[];
+  platforms?: PlatformName[];
   minFollowers?: number;
   maxFollowers?: number;
   location?: string;
@@ -212,7 +211,7 @@ export interface NfluencerProfile {
   name: string;
   avatar?: string;
   bio?: string;
-  platforms: Record<PlatformType, PlatformStats>;
+  platforms: Record<PlatformName, PlatformStats>;
   categories: string[];
   location?: string;
   isAvailable: boolean;
