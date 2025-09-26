@@ -1,0 +1,19 @@
+{
+  "name": "@nfluence/shared",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types and interfaces for Nfluence platform",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": ["typescript", "types", "interfaces", "shared"],
+  "author": "Nfluence Team",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

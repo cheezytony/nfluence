@@ -1,6 +1,8 @@
-# Tasks: Influencer Content Management Platform
-
-**Input**: Design documents from `/specs/001-build-an-app/`
+# Tasks: Influencer Content Management Platfo## Phase 3.1: Setup
+- [x] T001 Create monorepo structure with backend/, frontend/, shared/ directories
+- [x] T002 Initialize NestJS backend with TypeScript, TypeORM, and OpenAPI in backend/ directory
+- [x] T003 [P] Initialize Vue.js frontend with TypeScript and Composition API in frontend/ directory
+- [x] T004 [P] Configure shared types package with TypeScript interfaces in shared/ directory*Input**: Design documents from `/specs/001-build-an-app/`
 **Prerequisites**: plan.md (required), research.md, data-model.md, contracts/
 
 ## Execution Flow (main)
