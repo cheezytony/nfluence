@@ -13,7 +13,10 @@ import { CampaignMember } from '../campaign-member/campaign-member.entity';
 import { SocialMediaAccount } from '../social-media-account/social-media-account.entity';
 import { MediaAsset } from '../media-asset/media-asset.entity';
 
-export type UserRole = 'nfluencer' | 'sme';
+export enum UserRole {
+  NFLUENCER = 'nfluencer',
+  SME = 'sme',
+}
 
 @Entity('users')
 export class User {
@@ -26,9 +29,12 @@ export class User {
   @Column({ type: 'varchar', unique: true, length: 30 })
   username: string;
 
+  @Column({ type: 'varchar' })
+  password: string;
+
   @Column({
     type: 'enum',
-    enum: ['nfluencer', 'sme'],
+    enum: UserRole,
   })
   role: UserRole;
 
