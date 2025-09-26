@@ -28,9 +28,25 @@ Copy the example environment file and configure your settings:
 cp .env.example .env
 ```
 
-Edit `.env` with your database and service configurations.
+For development, a `.env` file with placeholder values has been created. **Remember to update these values for production!**
 
-### 2. Database Setup
+### 2. Validate Environment
+
+Check that all required environment variables are set:
+
+```bash
+npm run validate:env
+```
+
+### 2. Validate Environment
+
+Check that all required environment variables are set:
+
+```bash
+npm run validate:env
+```
+
+### 3. Database Setup
 
 Start PostgreSQL and Redis using Docker:
 
@@ -45,13 +61,13 @@ Or manually:
 docker-compose up -d postgres redis
 ```
 
-### 3. Install Dependencies
+### 4. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Database Migration
+### 5. Database Migration
 
 Run database migrations:
 

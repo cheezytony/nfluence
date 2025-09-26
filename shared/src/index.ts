@@ -6,3 +6,6 @@ export * from './types/entities';
 
 // Export all API types
 export * from './types/api';
+
+// Export configuration
+export { default as config } from './config';

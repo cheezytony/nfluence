@@ -15,7 +15,8 @@
     "test": "npm run test --workspaces",
     "db:up": "docker-compose up -d postgres redis",
     "db:down": "docker-compose down",
-    "db:logs": "docker-compose logs -f"
+    "db:logs": "docker-compose logs -f",
+    "validate:env": "node scripts/validate-env.js"
   },
   "devDependencies": {
     "eslint": "^9.18.0",
