@@ -55,7 +55,7 @@
 - [x] T007 Configure environment variables and configuration management for all services
 - [x] T008 Set up Jest testing framework for backend and Vitest for frontend
 - [x] T009 Configure npm workspaces for monorepo package management
-- [ ] T010 Set up CI/CD pipeline with automated testing and deployment scripts
+- [x] T010 Set up CI/CD pipeline with automated testing and deployment scripts
 
 ## Phase 3.2: Database & Models
 - [ ] T011 [P] Create User entity with TypeORM decorators in backend/src/modules/user/user.entity.ts
