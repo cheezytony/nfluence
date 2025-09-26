@@ -58,21 +58,21 @@
 - [x] T010 Set up CI/CD pipeline with automated testing and deployment scripts
 
 ## Phase 3.2: Database & Models
-- [ ] T011 [P] Create User entity with TypeORM decorators in backend/src/modules/user/user.entity.ts
-- [ ] T012 [P] Create Plan entity with TypeORM decorators in backend/src/modules/plan/plan.entity.ts
-- [ ] T013 [P] Create UserPlan entity with TypeORM decorators in backend/src/modules/user-plan/user-plan.entity.ts
-- [ ] T014 [P] Create Configuration entity with TypeORM decorators in backend/src/modules/configuration/configuration.entity.ts
-- [ ] T015 [P] Create Content entity with TypeORM decorators in backend/src/modules/content/content.entity.ts
-- [ ] T016 [P] Create Platform entity with TypeORM decorators in backend/src/modules/platform/platform.entity.ts
-- [ ] T017 [P] Create SocialMediaAccount entity with TypeORM decorators in backend/src/modules/social-media-account/social-media-account.entity.ts
-- [ ] T018 [P] Create MediaAsset entity with TypeORM decorators in backend/src/modules/media-asset/media-asset.entity.ts
-- [ ] T019 [P] Create Campaign entity with TypeORM decorators in backend/src/modules/campaign/campaign.entity.ts
-- [ ] T020 [P] Create CampaignMember entity with TypeORM decorators in backend/src/modules/campaign-member/campaign-member.entity.ts
-- [ ] T021 [P] Create Brand entity with TypeORM decorators in backend/src/modules/brand/brand.entity.ts
-- [ ] T022 [P] Create BrandAsset entity with TypeORM decorators in backend/src/modules/brand-asset/brand-asset.entity.ts
-- [ ] T023 [P] Create ContentPublication entity with TypeORM decorators in backend/src/modules/content-publication/content-publication.entity.ts
-- [ ] T024 Create database migrations for all entities with proper relationships and indexes
-- [ ] T025 Create database seeders for initial data (plans, platforms, configurations)
+- [x] T011 [P] Create User entity with TypeORM decorators in backend/src/modules/user/user.entity.ts
+- [x] T012 [P] Create Plan entity with TypeORM decorators in backend/src/modules/plan/plan.entity.ts
+- [x] T013 [P] Create UserPlan entity with TypeORM decorators in backend/src/modules/user-plan/user-plan.entity.ts
+- [x] T014 [P] Create Configuration entity with TypeORM decorators in backend/src/modules/configuration/configuration.entity.ts
+- [x] T015 [P] Create Content entity with TypeORM decorators in backend/src/modules/content/content.entity.ts
+- [x] T016 [P] Create Platform entity with TypeORM decorators in backend/src/modules/platform/platform.entity.ts
+- [x] T017 [P] Create SocialMediaAccount entity with TypeORM decorators in backend/src/modules/social-media-account/social-media-account.entity.ts
+- [x] T018 [P] Create MediaAsset entity with TypeORM decorators in backend/src/modules/media-asset/media-asset.entity.ts
+- [x] T019 [P] Create Campaign entity with TypeORM decorators in backend/src/modules/campaign/campaign.entity.ts
+- [x] T020 [P] Create CampaignMember entity with TypeORM decorators in backend/src/modules/campaign-member/campaign-member.entity.ts
+- [x] T021 [P] Create Brand entity with TypeORM decorators in backend/src/modules/brand/brand.entity.ts
+- [x] T022 [P] Create BrandAsset entity with TypeORM decorators in backend/src/modules/brand-asset/brand-asset.entity.ts
+- [x] T023 [P] Create ContentPublication entity with TypeORM decorators in backend/src/modules/content-publication/content-publication.entity.ts
+- [x] T024 Create database migrations for all entities with proper relationships and indexes
+- [x] T025 Create database seeders for initial data (plans, platforms, configurations)
 
 ## Phase 3.3: Backend Core Services
 - [ ] T026 Create authentication module with JWT strategy in backend/src/modules/auth/
