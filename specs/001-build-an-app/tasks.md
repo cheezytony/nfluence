@@ -78,7 +78,7 @@
 - [x] T026 Create authentication module with JWT strategy in backend/src/modules/auth/
 - [x] T027 Create user management service with role-based access control
 - [x] T028 Create content management service with CRUD operations
-- [ ] T029 Create campaign management service with invitation workflow
+- [x] T029 Create campaign management service with invitation workflow
 - [ ] T030 Create AI generation service with OpenAI integration and queue processing
 - [ ] T031 Create brand management service with asset sharing capabilities
 - [ ] T032 Create subscription management service with plan enforcement
