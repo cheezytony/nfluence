@@ -15,7 +15,12 @@ import { Campaign } from '../campaign/campaign.entity';
 import { ContentPublication } from '../content-publication/content-publication.entity';
 import { MediaAsset } from '../media-asset/media-asset.entity';
 
-export type ContentStatus = 'draft' | 'scheduled' | 'published' | 'failed';
+export enum ContentStatus {
+  DRAFT = 'draft',
+  SCHEDULED = 'scheduled',
+  PUBLISHED = 'published',
+  FAILED = 'failed',
+}
 
 @Entity('contents')
 export class Content {
@@ -25,16 +30,16 @@ export class Content {
   @Column({ type: 'varchar' })
   title: string;
 
-  @Column({ type: 'text', nullable: true })
-  description?: string;
+  @Column({ type: 'jsonb', default: [] })
+  platforms: string[];
 
   @Column({ type: 'jsonb', default: [] })
   tags: string[];
 
   @Column({
     type: 'enum',
-    enum: ['draft', 'scheduled', 'published', 'failed'],
-    default: 'draft',
+    enum: ContentStatus,
+    default: ContentStatus.DRAFT,
   })
   status: ContentStatus;
 
