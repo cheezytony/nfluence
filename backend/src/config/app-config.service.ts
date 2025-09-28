@@ -72,6 +72,50 @@ export class AppConfigService {
   }
 
   // External Services
+  get ai(): {
+    defaultProvider: string;
+    providers: {
+      openai: {
+        apiKey: string;
+        baseUrl?: string;
+      };
+      googleGemini: {
+        apiKey: string;
+        baseUrl?: string;
+      };
+      grok: {
+        apiKey: string;
+        baseUrl?: string;
+      };
+      anthropic: {
+        apiKey: string;
+        baseUrl?: string;
+      };
+    };
+  } {
+    return {
+      defaultProvider: this.configService.get<string>('AI_DEFAULT_PROVIDER', 'openai'),
+      providers: {
+        openai: {
+          apiKey: this.getRequired('OPENAI_API_KEY'),
+          baseUrl: this.configService.get<string>('OPENAI_BASE_URL'),
+        },
+        googleGemini: {
+          apiKey: this.configService.get<string>('GOOGLE_GEMINI_API_KEY', ''),
+          baseUrl: this.configService.get<string>('GOOGLE_GEMINI_BASE_URL'),
+        },
+        grok: {
+          apiKey: this.configService.get<string>('GROK_API_KEY', ''),
+          baseUrl: this.configService.get<string>('GROK_BASE_URL'),
+        },
+        anthropic: {
+          apiKey: this.configService.get<string>('ANTHROPIC_API_KEY', ''),
+          baseUrl: this.configService.get<string>('ANTHROPIC_BASE_URL'),
+        },
+      },
+    };
+  }
+
   get openai(): {
     apiKey: string;
   } {

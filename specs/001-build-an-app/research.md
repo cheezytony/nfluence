@@ -90,11 +90,11 @@
 - Manual posting: Defeats automation purpose
 
 ### Decision: AI Integration Architecture
-**Rationale**: OpenAI API for text generation, DALL-E for images. Queue-based processing prevents timeouts. WebSocket updates show generation progress. Redis queues manage the asynchronous AI generation workflow.
+**Rationale**: Multi-provider AI architecture supporting OpenAI, Google Gemini, Grok, and Anthropic with configuration-based switching for flexibility and cost optimization. OpenAI API for text generation, DALL-E for images. Queue-based processing prevents timeouts. WebSocket updates show generation progress. Redis queues manage the asynchronous AI generation workflow.
 
 **Alternatives Considered**:
+- Single provider (OpenAI only): Limits flexibility and cost optimization opportunities
 - Custom ML models: Too complex for MVP
-- Multiple AI providers: Increases complexity and costs
 
 ### Decision: Email Verification and Messaging with Mailgun
 **Rationale**: Mailgun provides reliable transactional email delivery with excellent deliverability rates. Required for email verification workflow before content creation. Supports HTML templates, tracking, and bounce handling. Cost-effective for transactional emails.

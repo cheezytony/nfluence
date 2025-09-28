@@ -28,6 +28,8 @@
     "validate:env": "tsx scripts/validate-env.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.64.0",
+    "@google/generative-ai": "^0.24.1",
     "@nestjs/bull": "^11.0.3",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^4.0.2",
@@ -45,6 +47,7 @@
     "bull": "^4.16.5",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.2",
+    "openai": "^5.23.1",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "passport-local": "^1.0.0",
