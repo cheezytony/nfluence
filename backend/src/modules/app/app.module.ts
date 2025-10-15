@@ -6,11 +6,13 @@ import { AppService } from './app.service';
 import { AppConfigModule } from '../../config/app-config.module';
 import { AppConfigService } from '../../config/app-config.service';
 import { AIModule } from '../ai/ai.module';
+import { BrandModule } from '../brand/brand.module';
 
 @Module({
   imports: [
     AppConfigModule,
     AIModule,
+    BrandModule,
     TypeOrmModule.forRootAsync({
       imports: [AppConfigModule],
       useFactory: (configService: AppConfigService) => ({
