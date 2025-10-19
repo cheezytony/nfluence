@@ -7,12 +7,16 @@ import { AppConfigModule } from '../../config/app-config.module';
 import { AppConfigService } from '../../config/app-config.service';
 import { AIModule } from '../ai/ai.module';
 import { BrandModule } from '../brand/brand.module';
+import { SocialMediaModule } from '../social-media/social-media.module';
+import { EmailModule } from '../email/email.module';
 
 @Module({
   imports: [
     AppConfigModule,
     AIModule,
     BrandModule,
+    SocialMediaModule,
+    EmailModule,
     TypeOrmModule.forRootAsync({
       imports: [AppConfigModule],
       useFactory: (configService: AppConfigService) => ({

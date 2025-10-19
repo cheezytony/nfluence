@@ -33,6 +33,15 @@ export class Platform {
   @Column({ type: 'jsonb', nullable: true })
   mediaRequirements?: MediaRequirement;
 
+  @Column({ type: 'varchar', nullable: true })
+  clientId?: string;
+
+  @Column({ type: 'varchar', nullable: true })
+  clientSecret?: string;
+
+  @Column({ type: 'varchar', nullable: true })
+  redirectUri?: string;
+
   @OneToMany(() => ContentPublication, (publication) => publication.platform)
   publications: ContentPublication[];
 

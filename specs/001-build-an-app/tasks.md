@@ -82,8 +82,8 @@
 - [x] T030 Create AI generation service with multi-provider support (OpenAI, Google Gemini, Grok, Anthropic) and queue processing
 - [x] T031 Create brand management service with asset sharing capabilities
 - [x] T032 Create subscription management service with plan enforcement
-- [ ] T033 Create social media integration service with OAuth flows
-- [ ] T034 Create email service with Mailgun integration for verification and notifications
+- [x] T033 Create social media integration service with OAuth flows
+- [x] T034 Create email service with Mailgun integration for verification and notifications
 - [ ] T035 Create payment service with Paystack integration for subscriptions
 - [ ] T036 Create WebSocket gateway for real-time updates and notifications
 - [ ] T037 Create Redis-based configuration service for runtime settings
