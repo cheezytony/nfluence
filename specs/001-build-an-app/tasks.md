@@ -1,11 +1,13 @@
 # Tasks: Influencer Content Management Platfo## Phase 3.1: Setup
+
 - [x] T001 Create monorepo structure with backend/, frontend/, shared/ directories
 - [x] T002 Initialize NestJS backend with TypeScript, TypeORM, and OpenAPI in backend/ directory
 - [x] T003 [P] Initialize Vue.js frontend with TypeScript and Composition API in frontend/ directory
-- [x] T004 [P] Configure shared types package with TypeScript interfaces in shared/ directory*Input**: Design documents from `/specs/001-build-an-app/`
-**Prerequisites**: plan.md (required), research.md, data-model.md, contracts/
+- [x] T004 [P] Configure shared types package with TypeScript interfaces in shared/ directory\*Input**: Design documents from `/specs/001-build-an-app/`
+      **Prerequisites\*\*: plan.md (required), research.md, data-model.md, contracts/
 
 ## Execution Flow (main)
+
 ```
 1. Load plan.md from feature directory
    → If not found: ERROR "No implementation plan found"
@@ -35,10 +37,12 @@
 ```
 
 ## Format: `[ID] [P?] Description`
+
 - **[P]**: Can run in parallel (different files, no dependencies)
 - Include exact file paths in descriptions
 
 ## Path Conventions
+
 - **Full-stack TypeScript**: `backend/src/`, `frontend/src/`, `shared/types/`
 - **Backend (NestJS)**: Controllers, services, entities, DTOs in `/modules` folder structure
 - **Frontend (Vue.js)**: Components, composables, services, views with TypeScript
@@ -46,6 +50,7 @@
 - **Shared Types**: Common TypeScript interfaces in `shared/` package
 
 ## Phase 3.1: Setup
+
 - [x] T001 Create monorepo structure with backend/, frontend/, shared/ directories
 - [x] T002 Initialize NestJS backend with TypeScript, TypeORM, and OpenAPI in backend/ directory
 - [x] T003 [P] Initialize Vue.js frontend with TypeScript and Composition API in frontend/ directory
@@ -58,6 +63,7 @@
 - [x] T010 Set up CI/CD pipeline with automated testing and deployment scripts
 
 ## Phase 3.2: Database & Models
+
 - [x] T011 [P] Create User entity with TypeORM decorators in backend/src/modules/user/user.entity.ts
 - [x] T012 [P] Create Plan entity with TypeORM decorators in backend/src/modules/plan/plan.entity.ts
 - [x] T013 [P] Create UserPlan entity with TypeORM decorators in backend/src/modules/user-plan/user-plan.entity.ts
@@ -75,6 +81,7 @@
 - [x] T025 Create database seeders for initial data (plans, platforms, configurations)
 
 ## Phase 3.3: Backend Core Services
+
 - [x] T026 Create authentication module with JWT strategy in backend/src/modules/auth/
 - [x] T027 Create user management service with role-based access control
 - [x] T028 Create content management service with CRUD operations
@@ -84,12 +91,13 @@
 - [x] T032 Create subscription management service with plan enforcement
 - [x] T033 Create social media integration service with OAuth flows
 - [x] T034 Create email service with Mailgun integration for verification and notifications
-- [ ] T035 Create payment service with Paystack integration for subscriptions
+- [x] T035 Create payment service with Paystack integration for subscriptions
 - [ ] T036 Create WebSocket gateway for real-time updates and notifications
 - [ ] T037 Create Redis-based configuration service for runtime settings
 - [ ] T038 Create queue service with Bull for background job processing
 
 ## Phase 3.4: API Controllers & DTOs
+
 - [ ] T039 Create auth controller with login/register endpoints in backend/src/modules/auth/auth.controller.ts
 - [ ] T040 Create content controller with CRUD endpoints in backend/src/modules/content/content.controller.ts
 - [ ] T041 Create content publishing controller in backend/src/modules/content/content-publishing.controller.ts
@@ -102,6 +110,7 @@
 - [ ] T048 Configure Swagger/OpenAPI documentation generation
 
 ## Phase 3.5: Frontend Core Components
+
 - [ ] T049 Create Vue.js application structure with router and Pinia store setup
 - [ ] T050 Create authentication components (login, register, email verification)
 - [ ] T051 Create dashboard components for Nfluencer and SME user types
@@ -118,6 +127,7 @@
 - [ ] T062 Configure TailwindCSS with custom design system and accessibility features
 
 ## Phase 3.6: Integration & Middleware
+
 - [ ] T063 Configure CORS, helmet, and rate limiting middleware
 - [ ] T064 Implement global error handling and logging middleware
 - [ ] T065 Set up file upload handling with Multer and cloud storage integration
@@ -127,6 +137,7 @@
 - [ ] T069 Configure environment-specific settings for development/staging/production
 
 ## Phase 3.7: Testing (Contract Tests)
+
 - [ ] T070 [P] Create contract tests for /auth/login endpoint
 - [ ] T071 [P] Create contract tests for /auth/register endpoint
 - [ ] T072 [P] Create contract tests for /content CRUD endpoints
@@ -139,6 +150,7 @@
 - [ ] T079 [P] Create contract tests for /user/plan endpoints
 
 ## Phase 3.8: Testing (Integration & E2E)
+
 - [ ] T080 [P] Create integration test for content creation with dynamic platform selection
 - [ ] T081 [P] Create integration test for AI-assisted content generation
 - [ ] T082 [P] Create integration test for content scheduling and publishing
@@ -160,6 +172,7 @@
 - [ ] T098 [P] Create integration test for performance monitoring
 
 ## Phase 3.9: Frontend Pages & Routing
+
 - [ ] T099 Create public landing page with marketing content and user acquisition
 - [ ] T100 Create about page with platform information and value proposition
 - [ ] T101 Create FAQs page with common questions and answers
@@ -174,6 +187,7 @@
 - [ ] T110 Configure Vue Router with nested routes and lazy loading
 
 ## Phase 3.10: Real-time Features & Notifications
+
 - [ ] T111 Implement WebSocket connection management for real-time updates
 - [ ] T112 Create notification system for AI generation progress
 - [ ] T113 Create notification system for content publishing status
@@ -182,6 +196,7 @@
 - [ ] T116 Create notification preferences and management system
 
 ## Phase 3.11: External Integrations
+
 - [x] T117 Implement multi-provider AI API integration (OpenAI, Google Gemini, Grok, Anthropic) for text and image generation
 - [ ] T118 Implement social media platform APIs (YouTube, Instagram, TikTok, Facebook, Twitter)
 - [ ] T119 Implement Paystack payment processing for subscriptions
@@ -190,6 +205,7 @@
 - [ ] T122 Implement webhook handlers for payment status updates
 
 ## Phase 3.12: Security & Compliance
+
 - [ ] T123 Implement input validation and sanitization across all endpoints
 - [ ] T124 Configure HTTPS and secure cookie settings
 - [ ] T125 Implement rate limiting for API endpoints and user actions
@@ -198,6 +214,7 @@
 - [ ] T128 Configure CORS policies and security headers
 
 ## Phase 3.13: Performance & Optimization
+
 - [ ] T129 Implement database query optimization and indexing
 - [ ] T130 Configure Redis caching for frequently accessed data
 - [ ] T131 Implement code splitting and lazy loading for frontend bundles
@@ -206,6 +223,7 @@
 - [ ] T134 Set up performance monitoring and alerting
 
 ## Phase 3.14: Documentation & Deployment
+
 - [ ] T135 Generate and configure API documentation with Swagger UI
 - [ ] T136 Create user documentation and onboarding guides
 - [ ] T137 Set up Docker containers for all services
@@ -214,6 +232,7 @@
 - [ ] T140 Create database backup and recovery procedures
 
 ## Phase 3.15: Final Polish & QA
+
 - [ ] T141 Implement accessibility features (WCAG 2.1 AA compliance)
 - [ ] T142 Add loading states and error boundaries throughout the application
 - [ ] T143 Implement comprehensive error handling and user feedback
@@ -224,22 +243,26 @@
 ## Parallel Execution Examples
 
 ### Setup Phase (Can run in parallel):
+
 ```
 T001 → T002 → T003 → T004 → T005
 T006 → T007 → T008 → T009 → T010
 ```
 
 ### Model Creation (All parallel):
+
 ```
 T011 → T012 → T013 → T014 → T015 → T016 → T017 → T018 → T019 → T020 → T021 → T022 → T023
 ```
 
 ### Contract Tests (All parallel):
+
 ```
 T070 → T071 → T072 → T073 → T074 → T075 → T076 → T077 → T078 → T079
 ```
 
 ### Integration Tests (All parallel):
+
 ```
 T080 → T081 → T082 → T083 → T084 → T085 → T086 → T087 → T088 → T089 → T090 → T091 → T092 → T093 → T094 → T095 → T096 → T097 → T098
 ```
@@ -264,6 +287,7 @@ Setup (T001-T010)
 ```
 
 ## Validation Checklist
+
 - [x] All 13 entities have model creation tasks
 - [x] All 12 API endpoints have contract test tasks
 - [x] All 16 test scenarios have integration test tasks
@@ -273,4 +297,4 @@ Setup (T001-T010)
 - [x] Security, performance, and accessibility requirements addressed
 - [x] Real-time features and notifications implemented
 - [x] Testing coverage includes contract, integration, and E2E tests</content>
-<parameter name="filePath">/Users/antonio/sites/personal/nfluence/specs/001-build-an-app/tasks.md
+      <parameter name="filePath">/Users/antonio/sites/personal/nfluence/specs/001-build-an-app/tasks.md

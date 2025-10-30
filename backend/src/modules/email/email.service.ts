@@ -1,9 +1,26 @@
 import { Injectable } from '@nestjs/common';
+import axios, { AxiosInstance } from 'axios';
 import { AppConfigService } from '../../config/app-config.service';
 
 @Injectable()
 export class EmailService {
-  constructor(private readonly configService: AppConfigService) {}
+  private axiosInstance: AxiosInstance;
+  private domain: string;
+
+  constructor(private readonly configService: AppConfigService) {
+    this.domain = this.configService.mailgun.domain;
+    // axios instance configured for Mailgun API with basic auth
+    this.axiosInstance = axios.create({
+      baseURL: `https://api.mailgun.net/v3/${this.domain}`,
+      auth: {
+        username: 'api',
+        password: this.configService.mailgun.apiKey,
+      },
+      headers: {
+        // default header; when sending form-encoded body we'll set content-type explicitly
+      },
+    });
+  }
 
   /**
    * Send verification email
@@ -52,12 +69,22 @@ export class EmailService {
   }
 
   /**
-   * Placeholder: Send email via Mailgun
+   * Send email via Mailgun
    */
   private async sendEmail(to: string, subject: string, html: string): Promise<void> {
-    // TODO: Integrate with Mailgun API
-    console.log(`Sending email to ${to}: ${subject}`);
-    // Mock successful send
-    return Promise.resolve();
+    const params = new URLSearchParams();
+    params.append('from', `Nfluence <noreply@${this.domain}>`);
+    params.append('to', to);
+    params.append('subject', subject);
+    params.append('html', html);
+
+    try {
+      await this.axiosInstance.post('/messages', params.toString(), {
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      });
+    } catch (error) {
+      console.error('Failed to send email via Mailgun HTTP API:', error);
+      throw error;
+    }
   }
 }

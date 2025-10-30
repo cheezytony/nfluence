@@ -1,14 +1,15 @@
+import { BullModule } from '@nestjs/bull';
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { BullModule } from '@nestjs/bull';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
 import { AppConfigModule } from '../../config/app-config.module';
 import { AppConfigService } from '../../config/app-config.service';
 import { AIModule } from '../ai/ai.module';
 import { BrandModule } from '../brand/brand.module';
-import { SocialMediaModule } from '../social-media/social-media.module';
 import { EmailModule } from '../email/email.module';
+import { PaymentModule } from '../payment/payment.module';
+import { SocialMediaModule } from '../social-media/social-media.module';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { EmailModule } from '../email/email.module';
     BrandModule,
     SocialMediaModule,
     EmailModule,
+    PaymentModule,
     TypeOrmModule.forRootAsync({
       imports: [AppConfigModule],
       useFactory: (configService: AppConfigService) => ({

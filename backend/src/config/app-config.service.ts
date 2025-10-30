@@ -141,10 +141,15 @@ export class AppConfigService {
   get paystack(): {
     secretKey: string;
     publicKey: string;
+    callbackUrl: string;
   } {
     return {
       secretKey: this.getRequired('PAYSTACK_SECRET_KEY'),
       publicKey: this.getRequired('PAYSTACK_PUBLIC_KEY'),
+      callbackUrl: this.configService.get<string>(
+        'PAYSTACK_CALLBACK_URL',
+        'http://localhost:3000/payment/callback',
+      ),
     };
   }
 
