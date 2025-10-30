@@ -93,7 +93,7 @@
 - [x] T034 Create email service with Mailgun integration for verification and notifications
 - [x] T035 Create payment service with Paystack integration for subscriptions
 - [x] T036 Create WebSocket gateway for real-time updates and notifications
-- [ ] T037 Create Redis-based configuration service for runtime settings
+- [x] T037 Create Redis-based configuration service for runtime settings
 - [ ] T038 Create queue service with Bull for background job processing
 
 ## Phase 3.4: API Controllers & DTOs
