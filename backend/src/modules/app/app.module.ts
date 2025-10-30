@@ -8,6 +8,7 @@ import { BrandModule } from '../brand/brand.module';
 import { EmailModule } from '../email/email.module';
 import { PaymentModule } from '../payment/payment.module';
 import { SocialMediaModule } from '../social-media/social-media.module';
+import { WebSocketModule } from '../websocket/websocket.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -19,6 +20,7 @@ import { AppService } from './app.service';
     SocialMediaModule,
     EmailModule,
     PaymentModule,
+    WebSocketModule,
     TypeOrmModule.forRootAsync({
       imports: [AppConfigModule],
       useFactory: (configService: AppConfigService) => ({

@@ -31,7 +31,9 @@ describe('SocialMediaService', () => {
     service = module.get<SocialMediaService>(SocialMediaService);
     userRepo = module.get<Repository<User>>(getRepositoryToken(User));
     platformRepo = module.get<Repository<Platform>>(getRepositoryToken(Platform));
-    socialMediaAccountRepo = module.get<Repository<SocialMediaAccount>>(getRepositoryToken(SocialMediaAccount));
+    socialMediaAccountRepo = module.get<Repository<SocialMediaAccount>>(
+      getRepositoryToken(SocialMediaAccount),
+    );
   });
 
   it('throws when user not found in initiateOAuth', async () => {
