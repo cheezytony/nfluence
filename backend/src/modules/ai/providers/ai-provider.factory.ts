@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { AIProvider, AIProviderConfig } from './ai-provider.interface';
-import { OpenAIProvider } from './openai.provider';
+import { AnthropicProvider } from './anthropic.provider';
 import { GoogleGeminiProvider } from './google-gemini.provider';
 import { GrokProvider } from './grok.provider';
-import { AnthropicProvider } from './anthropic.provider';
+import { OpenAIProvider } from './openai.provider';
 
 export type ProviderType = 'openai' | 'google-gemini' | 'grok' | 'anthropic';
 

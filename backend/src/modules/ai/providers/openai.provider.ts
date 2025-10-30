@@ -1,8 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import OpenAI from 'openai';
-import type { AIProvider } from './ai-provider.interface';
-import type { AIProviderConfig } from './ai-provider.interface';
 import { AIGenerationResult, GenerateAIDto } from '../dto/generate-ai.dto';
+import type { AIProvider, AIProviderConfig } from './ai-provider.interface';
 
 @Injectable()
 export class OpenAIProvider implements AIProvider {
