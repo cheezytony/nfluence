@@ -24,7 +24,7 @@
     "@nfluence/shared": "file:../shared",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/vite": "^4.1.13",
-    "@tanstack/vue-query": "^5.90.2",
+    "@tanstack/vue-query": "^5.91.1",
     "axios": "^1.12.2",
     "pinia": "^3.0.3",
     "vue": "^3.5.18",
